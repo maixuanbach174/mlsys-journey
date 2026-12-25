@@ -1,0 +1,5 @@
+{
+  "files.associations": { "*.cu": "cuda-cpp", "*.cuh": "cuda-cpp" },
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.path": "/usr/bin/clangd"
+}

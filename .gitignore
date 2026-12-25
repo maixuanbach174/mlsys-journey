@@ -1,0 +1,15 @@
+# Compiled CUDA binaries (Makefiles build extensionless executables)
+phase1/kernels/*
+!phase1/kernels/*.cu
+!phase1/kernels/Makefile
+phase1/matmul/bench
+*.o
+*.ncu-rep
+*.nsys-rep
+.ipynb_checkpoints/
+.DS_Store
+__pycache__/
+
+# Machine-specific clangd config (absolute local paths)
+.clangd
+.cache/
