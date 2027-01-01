@@ -11,7 +11,7 @@
 1. Host allocate memory in device
 2. Host paste data to device
 3. Host trigger CUDA kernel on device
-4. Host copy the data from host
+4. Host copy the result back from the device
 5. Free GPU memory
 
 # 3. Deeper in each step
@@ -140,8 +140,8 @@ This also return the cudaError_t and we should write the logic to check the erro
 - src: the source adress we want to copy from
 - How many byte we want to copy.
 - cudaMemcpyKind usually have two types which are:
-  - cudaMemoryHostToDevice: copy from host to device
-  - cudaMemoryDeviceToHost: copy from device to host
+  - cudaMemcpyHostToDevice: copy from host to device
+  - cudaMemcpyDeviceToHost: copy from device to host
 
 ### 3.2.1 How actually memory copy from host to device ?
 
