@@ -1,15 +1,5 @@
-# PMPP Ch. 4: Multidimensional grids and data
+# PMPP Ch. 4: **Compute Architecture and Scheduling**
 
 **Date read:**  · **GPU MODE lecture(s):**
 
-## Key ideas (own words, no copying)
--
-
-## Code I wrote for this chapter
--
-
-## Exercises done (2–3 is enough)
--
-
-## Still confused about
--
+So far we have learned how we can program grid and block, this chapter will go deeply how they are actually executed in the hardware

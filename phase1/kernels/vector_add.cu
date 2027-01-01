@@ -1,9 +1,14 @@
 // Week 1: vector add. C[i] = A[i] + B[i]
 // Build: make vector_add   (or: nvcc -O3 -arch=sm_75 -I../common vector_add.cu -o vector_add)
 #include "cuda_utils.cuh"
+#include <cstdio>
 
 // TODO(week 1): each thread computes one element. Guard against i >= n.
 __global__ void vector_add(const float* a, const float* b, float* c, int n) {
+    int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx < n) {
+        c[idx] = a[idx] + b[idx];
+    }
 }
 
 int main(int argc, char** argv) {

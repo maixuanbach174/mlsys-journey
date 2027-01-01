@@ -1,0 +1,47 @@
+name: Agent task
+description: A task an agent can build and prove. Starts as draft; the owner marks it ready.
+labels: ["status:draft"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What changes and why. Name the spec item if there is one (e.g. F5-AC3).
+    validations:
+      required: true
+  - type: textarea
+    id: ac
+    attributes:
+      label: Acceptance criteria
+      description: Each one must be checkable.
+      value: |
+        - [ ] AC1:
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof
+      description: The commands or steps that show each criterion is met.
+      placeholder: ./check.sh
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Allowed files
+      description: Paths the agent may edit or create, one per line.
+    validations:
+      required: true
+  - type: input
+    id: blocked-by
+    attributes:
+      label: Blocked by
+      description: Issue numbers such as "#12, #15", or "none".
+      value: none
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope

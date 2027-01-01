@@ -13,3 +13,9 @@ __pycache__/
 # Machine-specific clangd config (absolute local paths)
 .clangd
 .cache/
+
+# Local C++ scratch build
+/main
+
+# Personal Claude Code settings
+.claude/settings.local.json
