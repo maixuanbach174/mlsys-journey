@@ -8,6 +8,17 @@
 
 ![by reference][ref]
 
+![percent](100%.png)
+
+![percent, by reference][percent]
+
+![from the site root](/no.png)
+
+![empty]()
+
+![present with a percent](<present 50%.png>)
+
+[percent]: 200%.png
 [ref]: missing-reference.png
 
 ## Code

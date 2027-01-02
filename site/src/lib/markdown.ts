@@ -1,14 +1,30 @@
 import { statSync } from 'node:fs';
-import { relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineHastPlugin, type MdastNode, type MdastPluginDefinition } from 'satteri';
 
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 
+const publicDir = fileURLToPath(new URL('../../public/', import.meta.url));
+
+/** False when the link has a '%' that is not an escape, as in '100%.png'. */
+function isDecodable(url: string): boolean {
+  try {
+    decodeURI(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function isMissing(url: string, note: URL): boolean {
-  // Remote images and files served from site/public are not resolved by the build.
-  if (URL.canParse(url) || url.startsWith('/')) return false;
-  const file = new URL(url, note);
+  if (url === '') return true;
+  // Remote images are not checked.
+  if (URL.canParse(url) || url.startsWith('//')) return false;
+  const path = isDecodable(url) ? decodeURI(url) : url;
+  const file = path.startsWith('/')
+    ? join(publicDir, path.replace(/[?#].*$/, ''))
+    : resolve(dirname(fileURLToPath(note)), path);
   return !statSync(file, { throwIfNoEntry: false })?.isFile();
 }
 
@@ -19,8 +35,14 @@ function isMissing(url: string, note: URL): boolean {
 export function missingImages(): MdastPluginDefinition {
   const definitions = new Map<string, string>();
 
-  function placeholder(url: string, alt: string | null | undefined, note: URL | undefined) {
-    if (!note || !isMissing(url, note)) return;
+  function check(url: string, alt: string | null | undefined, note: URL | undefined) {
+    if (!note) return;
+    if (!isMissing(url, note)) {
+      // Astro fails on a '%' that is not an escape, so escape it.
+      return isDecodable(url)
+        ? undefined
+        : { type: 'image' as const, url: encodeURI(url), alt };
+    }
     console.warn(`[missing image] ${relative(repoRoot, fileURLToPath(note))}: ${url || '(empty path)'}`);
     const value = `[Missing image: ${alt || url || 'no path given'}]`;
     return { type: 'emphasis' as const, children: [{ type: 'text' as const, value }] };
@@ -38,10 +60,10 @@ export function missingImages(): MdastPluginDefinition {
       };
       visit(root);
     },
-    image: (node, ctx) => placeholder(node.url, node.alt, ctx.fileURL),
+    image: (node, ctx) => check(node.url, node.alt, ctx.fileURL),
     imageReference(node, ctx) {
       const url = definitions.get(node.identifier);
-      return url === undefined ? undefined : placeholder(url, node.alt, ctx.fileURL);
+      return url === undefined ? undefined : check(url, node.alt, ctx.fileURL);
     },
   };
 }
