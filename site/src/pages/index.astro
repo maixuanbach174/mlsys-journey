@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadChapters } from '../lib/load-chapters.ts';
+
+const chapters = await loadChapters();
+---
+
+<Base title="mlsys-journey">
+  <main>
+    <h1>mlsys-journey</h1>
+    <ul>
+      {chapters.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}
+    </ul>
+  </main>
+</Base>

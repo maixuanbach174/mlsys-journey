@@ -1,0 +1,54 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Only what the page needs to be readable. The visual design comes later. */
+  body {
+    max-width: 45rem;
+    margin: 0 auto;
+    padding: 1rem;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid;
+    /* Keep words whole, so that a wide table scrolls instead of being squashed. */
+    overflow-wrap: normal;
+  }
+  td code {
+    white-space: nowrap;
+  }
+</style>
