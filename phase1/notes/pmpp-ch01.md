@@ -6,7 +6,7 @@
 
 - I understand basically what is the structure of GPU. So basically, GPU is a processing unit that have many cores. Although each core is not as strong as the core of the CPU but GPU is fast because of its parallelism. Unlike CPU which usually have several cores, GPU usually have a hundred to 10000 cores.
 - In the real system, CPU and GPU are usually used together, CPU for serial tasks for example control flow and GPU for operations that could run fast by parallelizing sub-step of that operation.
-- Each sub-step run on different thread that GPU assign to it. and there could be up to **~9.44 × 10²⁴ logical threads** that a GPU could spawn
+- Each sub-step run on different thread that GPU assign to it. and there could be up to **~9.44 × 10²¹ logical threads** ((2³¹ − 1) × 65,535² × 1,024) that a GPU could spawn
 - To leverage the resources that GPU can provide, memory and performance profiling of GPU is really important to identifies bottleneck.
 
 ## 2. Differences in OS Kernel and GPU Kernel
@@ -40,11 +40,12 @@ For example:
 
 A simple program to add two vector
 
-```python
+```cpp
 __global__ void vector_add(
 	float*A,
 	float*B,
-	float*C
+	float*C,
+	int n
 ) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
 
@@ -66,9 +67,9 @@ When CPU launch a GPU Kernel, it’s asynchronous. The CPU go directly to the ne
 ```python
 import time
 def measure_time():
-	start = time.start()
+	start = time.time()
 	gpu_func()
-	end = time.end()
+	end = time.time()
 	print(end - start)
 
 ```
