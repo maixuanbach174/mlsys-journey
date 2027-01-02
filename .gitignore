@@ -19,3 +19,8 @@ __pycache__/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Site dependencies and build output
+site/node_modules/
+site/dist/
+site/.astro/

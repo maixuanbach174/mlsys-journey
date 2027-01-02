@@ -1,0 +1,42 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { tableOfContents } from '../../lib/chapters.ts';
+import { loadChapters } from '../../lib/load-chapters.ts';
+
+export async function getStaticPaths() {
+  const chapters = await loadChapters();
+  return chapters.map((chapter, i) => ({
+    params: { id: chapter.id },
+    props: { chapter, previous: chapters[i - 1], next: chapters[i + 1] },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { chapter, previous, next } = Astro.props;
+const { Content } = chapter;
+const toc = tableOfContents(chapter.headings);
+---
+
+<Base title={chapter.title}>
+  <a href="/">All chapters</a>
+  {
+    toc.length > 0 && (
+      <nav aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ul>
+          {toc.map(({ slug, text, indent }) => (
+            <li style={`margin-left: ${indent}rem`}>
+              <a href={`#${slug}`}>{text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  <main><Content /></main>
+  <nav aria-label="Chapters">
+    {previous && <p>Previous: <a rel="prev" href={previous.href}>{previous.title}</a></p>}
+    {next && <p>Next: <a rel="next" href={next.href}>{next.title}</a></p>}
+  </nav>
+</Base>

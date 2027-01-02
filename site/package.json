@@ -1,0 +1,24 @@
+{
+  "name": "mlsys-journey-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "scripts": {
+    "dev": "astro dev --force",
+    "build": "astro build --force",
+    "preview": "astro preview",
+    "test": "astro check && node --test"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.5.1",
+    "astro": "^7.5.8",
+    "satteri": "0.11.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
